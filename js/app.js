@@ -80,7 +80,16 @@
     if (!window.renderMathInElement) return;
     mathObs.disconnect(); // le rendu modifie lui-même le DOM
     [view, $('#modalBox')].forEach(el => { try { renderMathInElement(el, MATH); } catch (e) { console.warn(e); } });
+    // Citations « slide 5 », « synthèse 7-8 », « énoncé p. 2 »… : boutons qui montrent la page sur place (js/slides.js)
+    [view, $('#modalBox')].forEach(el => { try { SLIDES.link(el, slideCtx); } catch (e) { console.warn(e); } });
     watchMath();
+  }
+  // Notion d'où vient un texte, pour savoir de quel PDF parle une citation : data-sec le plus proche, sinon la notion affichée
+  function slideCtx(el) {
+    const h = el.closest('[data-sec]');
+    if (h && C.sections[h.dataset.sec]) return h.dataset.sec;
+    if (currentSec) return currentSec;
+    return location.hash.slice(1).split('/').map(decodeURIComponent).find(x => C.sections[x]) || null;
   }
   watchMath();
 
@@ -908,7 +917,7 @@
       { href: '#tutor/ask/' + sec, label: 'Approfondir avec le tuteur' },
     ][lv];
     view.innerHTML = `<div class="sec-page">` + backLink('#course', ch.title) + `
-      <div class="page-head"><span class="eyebrow">${esc(ch.short)} · notion ${idx + 1} / ${ch.sections.length}${s.slides ? ` · slides ${esc(s.slides)}` : ''}</span><h1>${esc(s.title)}</h1></div>
+      <div class="page-head"><span class="eyebrow">${esc(ch.short)} · notion ${idx + 1} / ${ch.sections.length}${SLIDES.secButton(sec, esc)}</span><h1>${esc(s.title)}</h1></div>
       ${stageBar(sec, true)}
       <div class="idea"><span class="eyebrow">L’idée en une phrase</span><p>${esc(s.summary)}</p></div>
       ${notationsBox(sec, !read)}

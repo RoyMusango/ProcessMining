@@ -107,7 +107,7 @@ ${pm.traps(['Écrire [a < 16] et [a > 16] : un patient de 16 ans resterait bloqu
 ${pm.recap(['Garde = condition entre crochets sur les variables.', 'Tirable : une liaison qui rend la garde vraie et trouve ses jetons.', 'Des gardes complémentaires = un aiguillage selon la donnée.'])}`,
       },
       {
-        id: 'pm5-labo-couleur', title: 'Le laboratoire coloré : prédire, puis vérifier', slides: '3 · synthèse 7-8',
+        id: 'pm5-labo-couleur', title: 'Le laboratoire coloré : prédire, puis vérifier', slides: '4 · synthèse 7-8',
         summary: 'Chaque tube porte (patient, analyse) ; les gardes envoient chaque tube au bon automate, et consulter exige (p, hemato) et (p, bio) du même patient : à la fin, Ana et Cléo ont leur dossier, (ben, bio) reste dans résultats.',
         fiche: R`
 ${pm.why(`<p>Le même laboratoire qu’au départ, en une seule copie, pour autant de patients qu’on veut : seul le marquage change.</p>`)}
@@ -123,7 +123,7 @@ ${pm.traps(['Oublier la garde [a = hemato] : l’automate d’hématologie pourr
 ${pm.recap(['Un seul réseau, le marquage décrit les patients.', 'La même variable sur deux jetons d’un arc = « du même patient ».', 'Fin : [ana, cleo] et (ben, bio) reste dans résultats.'])}`,
       },
       {
-        id: 'pm5-variable', title: 'La même variable sur deux arcs : ce qu’on perd en la changeant', slides: '4',
+        id: 'pm5-variable', title: 'La même variable sur deux arcs : ce qu’on perd en la changeant', slides: '5',
         summary: 'Si l’arc vers consulter porte (p, hemato), (q, bio), le médecin peut réunir le résultat d’hématologie d’un patient et celui de biochimie d’un autre : c’est la variable commune qui garantissait « du même patient ».',
         fiche: R`
 ${pm.why(`<p>Une inscription se lit vite et se modifie vite. Changer une lettre change le modèle : il faut savoir lire ce que la variable garantissait.</p>`)}
@@ -135,7 +135,7 @@ ${pm.traps(['Croire que deux lettres différentes désignent forcément deux pat
 ${pm.recap(['Même variable = même valeur, c’est une contrainte.', 'Deux variables = valeurs libres, la contrainte disparaît.', 'Une lettre changée peut mélanger les patients.'])}`,
       },
       {
-        id: 'pm5-quantite', title: 'Une valeur qui compte : le stock et les réactifs', slides: '5-6 · synthèse 6, 9',
+        id: 'pm5-quantite', title: 'Une valeur qui compte : le stock et les réactifs', slides: '6-7 · synthèse 6, 9',
         summary: 'Un seul jeton peut porter une quantité (le stock) ; une garde teste cette quantité et l’arc de sortie la met à jour. Pour les réactifs : un jeton par réactif ; fin [(hemato, 4), (bio, 5)] quel que soit l’ordre des tirs.',
         fiche: R`
 ${pm.why(`<p>Avec des pions identiques, un réseau ne peut pas tester qu’une place contient <b>peu</b> de jetons : « s’il en reste moins de 2 » est impossible à écrire. Une valeur qui porte la quantité le permet.</p>`)}

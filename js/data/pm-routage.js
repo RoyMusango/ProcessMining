@@ -10,7 +10,7 @@
     pitch: 'Le mémento des travaux dirigés : la règle d’or (le ET par les transitions, le OU par les places), les quatre configurations, les deux pièges classiques, la place ressource et l’arbre de décision pour traduire un énoncé.',
     sections: [
       {
-        id: 'pmr-regle', title: 'La règle d’or et les quatre configurations', slides: 'p. 1-2',
+        id: 'pmr-regle', title: 'La règle d’or et les quatre configurations', slides: 'guide p. 1-2',
         summary: 'Le ET est gouverné par les transitions (une transition reliée à plusieurs places), le OU par les places (une place reliée à plusieurs transitions).',
         fiche: R`
 ${pm.why(`<p>Devant un énoncé, la difficulté est toujours la même : où mettre plusieurs flèches ? Sur une place ou sur une transition ? La règle d’or répond en une ligne.</p>`)}
@@ -29,7 +29,7 @@ ${pm.traps(['Mettre le choix sur une transition (deux places de sortie) : les de
 ${pm.recap(['ET : plusieurs flèches sur une <b>transition</b>.', 'OU : plusieurs flèches sur une <b>place</b>.', 'Split = ça se sépare ; join = ça se rejoint.'])}`,
       },
       {
-        id: 'pmr-splits', title: 'Les divergences : AND-split et XOR-split', slides: 'p. 1',
+        id: 'pmr-splits', title: 'Les divergences : AND-split et XOR-split', slides: 'guide p. 1',
         summary: 'AND-split : une transition produit un jeton dans chaque branche, qui avancent indépendamment. XOR-split : une place offre son unique jeton à plusieurs transitions, une seule l’emporte.',
         fiche: R`
 ${pm.why(`<p>Une divergence modélise la façon dont un processus se sépare en plusieurs branches. Deux sens possibles pour « se sépare » : on fait <b>tout</b>, ou on fait <b>l’un des deux</b>.</p>`)}
@@ -47,7 +47,7 @@ ${pm.traps(['Compter les jetons : après un AND-split il y en a un de plus par b
 ${pm.recap(['AND-split : une transition, plusieurs sorties, tous les jetons partent.', 'XOR-split : une place, plusieurs transitions, un seul jeton.', 'Le XOR-split est la source du non-déterminisme.'])}`,
       },
       {
-        id: 'pmr-joins', title: 'Les convergences : AND-join et XOR-join', slides: 'p. 1-2',
+        id: 'pmr-joins', title: 'Les convergences : AND-join et XOR-join', slides: 'guide p. 1-2',
         summary: 'AND-join : une transition attend un jeton dans chacune de ses entrées (rendez-vous). XOR-join : plusieurs transitions déposent dans une même place, la suite part dès le premier jeton.',
         fiche: R`
 ${pm.why(`<p>Une convergence modélise la façon dont des branches se rejoignent. Soit on <b>attend tout le monde</b>, soit on continue dès que <b>l’une</b> arrive.</p>`)}
@@ -65,7 +65,7 @@ ${pm.traps(['Refermer un choix par un AND-join : la transition attendrait une br
 ${pm.recap(['AND-join : une transition, plusieurs entrées, elle attend tout.', 'XOR-join : une place, plusieurs transitions y déposent, on n’attend personne.', 'La fermeture doit être du même type que l’ouverture.'])}`,
       },
       {
-        id: 'pmr-piege1', title: 'Piège 1 : XOR-split refermé par un AND-join', slides: 'p. 2',
+        id: 'pmr-piege1', title: 'Piège 1 : XOR-split refermé par un AND-join', slides: 'guide p. 2',
         summary: 'Un choix exclusif ne donne qu’une branche ; une transition de synchronisation qui attend les deux ne sera jamais jouable : blocage définitif.',
         fiche: R`
 ${pm.why(`<p>C’est l’erreur la plus fréquente : on dessine « deux chemins qui se rejoignent » sans se demander si les deux ont lieu.</p>`)}
@@ -78,7 +78,7 @@ ${pm.traps(['Tester une seule branche et conclure que ça marche : ici aucune de
 ${pm.recap(['Choix + synchronisation = blocage.', 'On le voit dans le graphe : des marquages sans suite qui ne sont pas la fin.', 'XOR-split se referme par XOR-join.'])}`,
       },
       {
-        id: 'pmr-piege2', title: 'Piège 2 : AND-split refermé par un XOR-join', slides: 'p. 2',
+        id: 'pmr-piege2', title: 'Piège 2 : AND-split refermé par un XOR-join', slides: 'guide p. 2',
         summary: 'Deux branches parallèles qui déposent dans la même place y mettent deux jetons : la transition suivante est exécutée deux fois.',
         fiche: R`
 ${pm.why(`<p>L’erreur symétrique. Elle est plus sournoise : rien ne se bloque, le réseau « marche », mais il fait une chose en double.</p>`)}
@@ -91,7 +91,7 @@ ${pm.traps(['Ne chercher que les blocages : ce piège n’en produit pas. Il fau
 ${pm.recap(['Parallèle + fusion simple = dédoublement.', 'Signe : une place reçoit plus de pions que prévu.', 'AND-split se referme par AND-join.'])}`,
       },
       {
-        id: 'pmr-ressource', title: 'Contrôle de capacité : la place ressource et son invariant', slides: 'p. 3',
+        id: 'pmr-ressource', title: 'Contrôle de capacité : la place ressource et son invariant', slides: 'guide p. 3',
         summary: 'Pour « un seul box », « un objet à la fois », « au plus 3 lits », on ne touche pas à la règle de tir : on ajoute une place ressource à N jetons, et l’invariant m(en_cours) + m(ressource_libre) = N le prouve.',
         fiche: R`
 ${pm.why(`<p>Beaucoup d’énoncés contiennent une limite : « il n’y a qu’un seul box », « la chaîne traite un objet à la fois », « au plus 3 lits en réveil ». La réponse est toujours la même construction.</p>`)}
@@ -113,7 +113,7 @@ ${pm.traps(['Modifier la règle de tir (« cette place est limitée à 3 ») : j
 ${pm.recap(['Limite de capacité = place ressource à N jetons.', 'Entrée : prend ; sortie : rend.', 'Invariant : en cours + libre = N.'])}`,
       },
       {
-        id: 'pmr-arbre', title: 'Arbre de décision : de la phrase au motif', slides: 'p. 3',
+        id: 'pmr-arbre', title: 'Arbre de décision : de la phrase au motif', slides: 'guide p. 3',
         summary: 'Chaque tournure d’un énoncé désigne un motif : « puis » la séquence, « sans ordre imposé » l’AND-split, « dès que les deux » l’AND-join, « soit… soit » le XOR-split, « dans les deux cas » le XOR-join, « un seul à la fois » la place ressource.',
         fiche: R`
 ${pm.why(`<p>À l’examen, on part d’un texte. Lire phrase par phrase et reconnaître le motif évite de dessiner au hasard.</p>`)}

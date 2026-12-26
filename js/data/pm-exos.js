@@ -15,7 +15,7 @@
     pitch: 'Dessiner un réseau à partir de (P, T, F, m0), l’analyser complètement (presets, marquages accessibles, terminaux, choix), puis modéliser quatre énoncés : chaîne de production, dentiste, grenouilles, ferrys.',
     sections: [
       {
-        id: 'pmx1-11', title: 'Exercice 1.1 : dessiner un réseau donné par (P, T, F, m0)', slides: 'ex. 1.1',
+        id: 'pmx1-11', title: 'Exercice 1.1 : dessiner un réseau donné par (P, T, F, m0)', slides: 'ex. 1.1 · énoncé p. 1 · corrigé p. 1',
         summary: 'On place les ronds et les carrés, puis on trace une flèche par couple de F : le réseau se révèle être deux cycles qui partagent la place p4.',
         fiche: R`
 ${pm.enonce(R`Dessinez le réseau de Petri défini par $P=\{p_1,\dots,p_7\}$, $T=\{t_1,\dots,t_6\}$,<br>$F=\{(p_1,t_1),(p_2,t_2),(p_3,t_3),(p_4,t_1),(p_4,t_4),(p_5,t_5),(p_6,t_6),(p_7,t_4),(t_1,p_2),(t_2,p_3),(t_3,p_1),(t_3,p_4),(t_4,p_5),(t_5,p_6),(t_6,p_4),(t_6,p_7)\}$<br>et $m_0=[p_1,p_4,p_7]$.`)}
@@ -29,7 +29,7 @@ ${pm.traps(['Tracer une flèche dans le mauvais sens : $(p_4,t_1)$ va de $p_4$ v
 ${pm.recap(['Un couple = une flèche, dans l’ordre du couple.', 'Commencer par les presets et postsets aide à voir les cycles.', '$p_4$ partagée = exclusion mutuelle entre les deux cycles.'])}`,
       },
       {
-        id: 'pmx1-12', title: 'Exercice 1.2 : analyser un réseau de A à Z', slides: 'ex. 1.2',
+        id: 'pmx1-12', title: 'Exercice 1.2 : analyser un réseau de A à Z', slides: 'ex. 1.2 · énoncé p. 1 · corrigé p. 1-2',
         summary: 'À partir de la figure : le quadruplet, les presets et postsets, les transitions activables, les 7 marquages accessibles, le marquage terminal [0,0,0,2], les choix, et l’effet de la suppression d’une place.',
         fiche: R`
 ${pm.enonce('Soit le réseau de Petri défini par la figure 1. (1) Définissez ce réseau à l’aide du quadruplet $(P,T,F,m_0)$. (2) Donnez le preset et le postset de chaque transition. (3) Quelles sont les transitions activables au marquage $m_0$ ? (4) Déterminez tous les marquages accessibles. (5) Y a-t-il des marquages terminaux ? (6) Y a-t-il un marquage accessible pour lequel un choix non déterministe doit être posé ? (7) Le nombre de marquages accessibles augmente-t-il ou diminue-t-il si l’on supprime la place $p_1$ et ses arcs, puis si l’on supprime la place $p_3$ et ses arcs ?')}
@@ -56,7 +56,7 @@ ${pm.traps(['Oublier le deuxième pion de $p_4$ dans $m_0$.', 'Mettre $p_4$ seul
 ${pm.recap(['7 marquages, 8 arcs, un terminal $[0,0,0,2]$ ; deux transitions activables en $M_0$ et $M_1$, sans conflit.','Sans $p_1$ : non borné. Sans $p_3$ : 3 marquages.', 'Supprimer une place d’entrée relâche une contrainte.'])}`,
       },
       {
-        id: 'pmx1-13', title: 'Exercice 1.3 : la chaîne de production', slides: 'ex. 1.3',
+        id: 'pmx1-13', title: 'Exercice 1.3 : la chaîne de production', slides: 'ex. 1.3 · énoncé p. 1 · corrigé p. 2',
         summary: 'Une séquence m (meuler), f (fraiser), puis un choix après le test (livrer ou jeter) ; la place ressource ligne_libre impose qu’un seul objet soit en production à la fois.',
         fiche: R`
 ${pm.enonce('Sur une chaîne de production, un objet est usiné par deux techniques successives : le meulage (événement m) et le fraisage (événement f). Après l’étape de fraisage, l’objet est testé. Si le résultat du test est positif, l’objet est livré au client et la production de l’objet suivant peut commencer. Si le résultat du test est négatif, l’objet est jeté et la production recommence à nouveau. Les objets peuvent être dans les états suivants : en attente, meulé, fraisé, à livrer, livré, jeté. Modélisez ce processus en considérant que deux objets se trouvent dans l’état en attente.')}
@@ -72,7 +72,7 @@ ${pm.traps(['Faire du test une transition à deux sorties : l’objet serait liv
 ${pm.recap(['États de l’énoncé = places ; événements = transitions.', 'Résultat d’un test = XOR-split sur la place « testé ».', 'Une interprétation de l’énoncé se dit explicitement.'])}`,
       },
       {
-        id: 'pmx1-14', title: 'Exercice 1.4 : le cabinet dentaire', slides: 'ex. 1.4',
+        id: 'pmx1-14', title: 'Exercice 1.4 : le cabinet dentaire', slides: 'ex. 1.4 · énoncé p. 1-2 · corrigé p. 2',
         summary: 'Quatre acteurs (patient, dentiste, infirmière, secrétaire), chacun avec son cycle d’états ; les quatre événements sont des transitions partagées qui les synchronisent.',
         fiche: R`
 ${pm.enonce('Le patient a cinq états : à la maison (p_maison), en salle d’attente (p_attente), en consultation (en_consultation), consultation terminée (p_fini), parti (p_parti). Quatre événements : le patient entre dans le cabinet (entrer), la consultation commence (commencer), le traitement est documenté dans le logiciel (documenter), la consultation se termine (terminer). Le dentiste : d_libre, d_occupé, d_docu. L’infirmière : inf_libre, inf_occupée ; elle est impliquée dans commencer (elle est alors occupée) et documenter (elle devient libre). La secrétaire est soit à la réception (s_réception), soit elle aide le dentiste à documenter (s_docu) ; pour la documentation, deux événements sont pertinents : documenter et terminer. Lorsqu’un patient entre, la secrétaire doit être à la réception. Au départ : trois patients à la maison, dentiste et infirmière libres, secrétaire à la réception.')}
@@ -90,7 +90,7 @@ ${pm.traps(['Consommer <code>s_réception</code> dans <code>entrer</code> sans l
 ${pm.recap(['Un acteur = un cycle d’états, un pion.', 'Un événement = une transition qui relie les cycles de tous les acteurs concernés.', 'Le tableau événement × acteur donne toutes les flèches.'])}`,
       },
       {
-        id: 'pmx1-15', title: 'Exercice 1.5 : les grenouilles et la princesse', slides: 'ex. 1.5',
+        id: 'pmx1-15', title: 'Exercice 1.5 : les grenouilles et la princesse', slides: 'ex. 1.5 · énoncé p. 2 · corrigé p. 3',
         summary: 'Un cycle (pont, ruisseau, bord, pont) avec un choix entre deux bords ; le corrigé compte « une grenouille sur trois » avec un compteur cyclique à trois places (c0, c1, c2) et trois transitions de saut.',
         fiche: R`
 ${pm.enonce('À partir d’un pont, des grenouilles sautent dans un ruisseau, nagent vers un des deux bords du ruisseau choisi aléatoirement, remontent sur le pont et recommencent à tour de rôle. Une princesse ramasse une grenouille sur trois qui a sauté dans le ruisseau et l’embrasse pour la remettre sur le pont. Modélisez ce conte, en considérant que 3 grenouilles se trouvent sur le pont initialement.')}
@@ -107,7 +107,7 @@ ${pm.traps(['« Choisi aléatoirement » ne demande rien de spécial : un XOR-sp
 ${pm.recap(['Corrigé : compteur cyclique c0 → c1 → c2 → c0, trois transitions de saut.', '93 marquages, borné, aucun blocage.', 'La variante à arc de poids 3 est non bornée.'])}`,
       },
       {
-        id: 'pmx1-16', title: 'Exercice 1.6 : les ferrys CityCat', slides: 'ex. 1.6',
+        id: 'pmx1-16', title: 'Exercice 1.6 : les ferrys CityCat', slides: 'ex. 1.6 · énoncé p. 2 · corrigé p. 3',
         summary: 'Un arrêt de capacité un = une place ressource par arrêt ; aux arrêts B et C il faut retenir le sens (aller ou retour), puisque le demi-tour n’est permis qu’en A et D.',
         fiche: R`
 ${pm.enonce('Le système Brisbane CityCat transporte des personnes sur le fleuve à l’aide de ferrys. Quatre arrêts A, B, C et D. Un ferry suit le chemin aller (A, B, C, D) puis le chemin retour (D, C, B, A). On considère cinq ferrys, initialement dans un port X. Selon la charge de travail, les ferrys sont mis en service (de X à A) ou retirés du service (de A à X). Mouvements possibles : X,A,B,C,D,C,B,A,X ; X,A,B,C,D,C,B,A,B,C,D,C,B,A,X. Un ferry peut seulement faire demi-tour aux arrêts A et D : un mouvement X,A,B,A,X n’est pas permis. Les arrêts n’ont une capacité que d’un ferry. Le fleuve est assez large pour accueillir plusieurs ferrys entre deux arrêts.')}
@@ -213,7 +213,7 @@ ${pm.recap(['Capacité 1 = une place ressource par arrêt.', 'Quand la suite dé
     pitch: 'Assembler un vélo avec des machines partagées, organiser les cours d’un institut, décider si un réseau est borné, trouver un interblocage dans un algorithme de communication, déplier une place de capacité 2.',
     sections: [
       {
-        id: 'pmx2-21', title: 'Exercice 2.1 : la production d’un vélo', slides: 'ex. 2.1',
+        id: 'pmx2-21', title: 'Exercice 2.1 : la production d’un vélo', slides: 'ex. 2.1 · énoncé p. 1 · corrigé p. 1',
         summary: 'Trois assemblages successifs, chacun consommant deux pièces (arcs de poids 2) et occupant une machine pendant sa durée ; les machines A et B sont des places ressources à 3 et 7 pions.',
         fiche: R`
 ${pm.enonce('Plusieurs éléments du vélo (le cadre, les pédales, les roues, les freins) sont achetés chez différents fournisseurs. La production se déroule en trois étapes. Une machine de type B assemble le cadre et deux pédales pour aboutir à un produit semi-fini. Ensuite, une machine de type A assemble le produit semi-fini à deux roues pour aboutir à un nouveau produit semi-fini. Ce dernier est finalement assemblé à deux freins par une machine B pour obtenir le vélo final. L’entreprise possède trois machines de type A et sept machines de type B. Chaque machine a une capacité de un. Modélisez ce processus en considérant qu’initialement, l’entreprise possède quatre versions de chaque élément du vélo.')}
@@ -228,7 +228,7 @@ ${pm.traps(['Une seule transition par étape : la machine serait prise et rendue
 ${pm.recap(['Plusieurs pièces identiques = un arc pondéré.', 'Machine de capacité un = un pion de ressource par machine.', 'Une ressource peut être partagée par deux étapes.'])}`,
       },
       {
-        id: 'pmx2-22', title: 'Exercice 2.2 : l’institut de langues', slides: 'ex. 2.2',
+        id: 'pmx2-22', title: 'Exercice 2.2 : l’institut de langues', slides: 'ex. 2.2 · énoncé p. 1 · corrigé p. 1-2',
         summary: 'On modélise d’abord l’étudiant (dehors, inscrit, a choisi un cours), puis le cours (ouvert, en cours, terminé) ; une place de places libres limite le cours, et l’état du cours conditionne les transitions des étudiants.',
         fiche: R`
 ${pm.enonce('Un institut de langues vivantes propose trois cours : Anglais, Allemand et Français. Avant de pouvoir rejoindre un cours, un étudiant doit s’inscrire à l’institut. Les étudiants inscrits peuvent choisir l’un des trois cours. Chaque cours a une durée qui lui est propre et un nombre limité d’étudiants : maximum 20 pour l’Anglais, 10 pour l’Allemand et le Français. Si un cours est ouvert, les étudiants peuvent le choisir. Dès qu’un cours a démarré, les étudiants ne l’ayant pas choisi ne peuvent plus y prendre part. Un étudiant ne peut pas abandonner un cours. Dès qu’un étudiant a terminé un cours, il a le loisir d’en suivre un autre (sans devoir se réinscrire et avec la possibilité de suivre le même cours), ou bien de se désinscrire et de quitter l’institut. Conseil : modélisez d’abord les étudiants puis les cours.')}
@@ -246,7 +246,7 @@ ${pm.traps(['Consommer <code>ouvert_X</code> dans <code>choisir_X</code> sans le
 ${pm.recap(['Modéliser chaque acteur à part, puis relier.', 'Un état qui conditionne sans être modifié = double flèche.', '« Tous sont revenus » = un arc dont le poids est la capacité.'])}`,
       },
       {
-        id: 'pmx2-23', title: 'Exercice 2.3 : ce réseau est-il borné ?', slides: 'ex. 2.3',
+        id: 'pmx2-23', title: 'Exercice 2.3 : ce réseau est-il borné ?', slides: 'ex. 2.3 · énoncé p. 1 · corrigé p. 2',
         summary: 'Un réseau est k-borné si aucune place ne dépasse k pions dans aucun marquage accessible ; ici le cycle de gauche dépose un pion dans p3 à chaque tour : le réseau n’est pas borné.',
         fiche: R`
 ${pm.enonce('Un indicateur servant à l’analyse d’un réseau de Petri est son caractère borné ou non. Un réseau de Petri est $k$-borné si et seulement s’il n’y a aucune place $p\\in P$ contenant plus de $k$ jetons à chaque marquage accessible. Déterminez, en vous aidant du graphe d’accessibilité, le caractère borné du réseau de la figure 1.')}
@@ -263,7 +263,7 @@ ${pm.traps(['Dire « borné » parce que $t_3$ vide $p_3$ : il suffit qu’un d�
 ${pm.recap(['$k$-borné : jamais plus de $k$ pions dans une place.', 'Signe du non-borné : un marquage qui en contient strictement un précédent du même chemin.', 'Ici : $[0,1,1,1,0]$ contient $[0,1,0,1,0]$.'])}`,
       },
       {
-        id: 'pmx2-24', title: 'Exercice 2.4 : l’algorithme de communication', slides: 'ex. 2.4',
+        id: 'pmx2-24', title: 'Exercice 2.4 : l’algorithme de communication', slides: 'ex. 2.4 · énoncé p. 1-2 · corrigé p. 2',
         summary: 'Le graphe d’accessibilité a 14 marquages et un marquage terminal : si les deux côtés envoient en même temps, chacun attend une réponse que l’autre ne peut plus donner.',
         fiche: R`
 ${pm.enonce('Dessinez le graphe d’accessibilité du réseau de Petri défini à la figure 2 (un algorithme de communication). Ce réseau peut-il atteindre un marquage terminal ?')}
@@ -280,7 +280,7 @@ ${pm.traps(['Tester seulement « la gauche envoie, la droite répond » : le pro
 ${pm.recap(['14 marquages, 1 terminal : $p_2,p_5,p_6,p_{10}$ marquées.', 'Deux envois simultanés = interblocage.', 'Le graphe d’accessibilité trouve les blocages que les essais manquent.'])}`,
       },
       {
-        id: 'pmx2-25', title: 'Exercice 2.5 : déplier une place de capacité k', slides: 'ex. 2.5',
+        id: 'pmx2-25', title: 'Exercice 2.5 : déplier une place de capacité k', slides: 'ex. 2.5 · énoncé p. 1-2 · corrigé p. 2-3',
         summary: 'Une place de capacité k est remplacée par k + 1 places de capacité 1 qui disent combien de jetons elle contenait ; dans le corrigé, libre et en_impression deviennent 3 places chacune et les transitions deviennent démarre01, démarre12, termine10, termine21.',
         fiche: R`
 ${pm.enonce('Tout réseau de Petri ayant des places de capacité finie $k>1$ peut être transformé en un réseau où ces places sont de capacité $k=1$. Une technique dite de « dépliage » consiste à remplacer chaque place de capacité finie $k>1$ par $k+1$ places de capacité $k=1$. Ce dépliage des places entraîne un dépliage des transitions. Dépliez le réseau de la figure 3, qui caractérise l’impression d’étiquettes dans un hôpital. Conseil : utilisez les nouvelles places pour modéliser le nombre de jetons présents dans les places de capacité $k>1$.')}

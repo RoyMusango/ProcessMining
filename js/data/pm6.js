@@ -81,7 +81,7 @@ ${pm.traps(['Croire qu’un jeton horodaté 5 « n’existe pas » avant 5 : il 
 ${pm.recap(['Horloge globale : une seule, part de 0.', 'Horodatage x@t : pas consommable avant t.', 'Un tir est instantané.'])}`,
       },
       {
-        id: 'pm6-activation', title: 'Le moment d’activation fait avancer l’horloge', slides: '3 · synthèse 6',
+        id: 'pm6-activation', title: 'Le moment d’activation fait avancer l’horloge', slides: '4 · synthèse 6',
         summary: 'Le moment d’activation d’une liaison est le plus grand horodatage des jetons qu’elle consomme ; si rien n’est tirable, l’horloge saute jusqu’au plus petit moment d’activation à venir ; à instant égal, le choix est non déterministe.',
         fiche: R`
 ${pm.why(`<p>Rejouer la matinée demande une règle précise : quand une transition peut-elle être tirée, et que fait l’horloge quand rien n’est possible ?</p>`)}
@@ -106,7 +106,7 @@ ${pm.traps(['Mettre le délai sur l’arc d’entrée : le délai porte sur le j
 ${pm.recap(['@+d sur un arc de sortie = durée d.', 'La ressource est rendue au tir de fin.', 'duree(c) : la durée dépend de la valeur du jeton.'])}`,
       },
       {
-        id: 'pm6-fifo', title: 'Premier arrivé, premier servi ?', slides: '4 · synthèse 9',
+        id: 'pm6-fifo', title: 'Premier arrivé, premier servi ?', slides: '5 · synthèse 9',
         summary: 'Deux jetons disponibles au même instant sont choisis au hasard : Cléo peut passer avant Ben ; pour imposer l’ordre d’arrivée, on le modélise avec un numéro d’ordre et une garde.',
         fiche: R`
 ${pm.why(`<p>Dans l’outil, Cléo passe parfois avant Ben, alors qu’elle est arrivée après lui. Le modèle n’est pas faux : il ne dit simplement rien de l’ordre de service.</p>`)}
@@ -120,7 +120,7 @@ ${pm.traps(['Croire que l’horodatage impose l’ordre : il ne donne que l’in
 ${pm.recap(['À instant égal, choix au hasard.', 'Un ordre de service se modélise : numéro + garde.', 'Compteur suivant : [k = n], puis n + 1.'])}`,
       },
       {
-        id: 'pm6-deux', title: 'Un deuxième scanner ?', slides: '5',
+        id: 'pm6-deux', title: 'Un deuxième scanner ?', slides: '6',
         summary: 'Il suffit d’un deuxième jeton dans scanner_libre : Ana sort à 8 h 20, Ben à 8 h 25, Cléo à 8 h 40 ; le modèle temporisé permet de tester une décision avant de la prendre.',
         fiche: R`
 ${pm.why(`<p>La direction envisage d’ouvrir un second scanner le matin. Le modèle temporisé dit, avant d’acheter quoi que ce soit, ce que les patients y gagneraient.</p>`)}
@@ -133,7 +133,7 @@ ${pm.traps(['Dupliquer tout le réseau pour le second scanner : un jeton de plus
 ${pm.recap(['Une ressource de plus = un jeton de plus.', 'Sorties 8 h 20, 8 h 25, 8 h 40.', 'Le modèle teste une décision avant de la prendre.'])}`,
       },
       {
-        id: 'pm6-contraste', title: 'Avec ou sans produit de contraste', slides: '6 · synthèse 3',
+        id: 'pm6-contraste', title: 'Avec ou sans produit de contraste', slides: '7 · synthèse 3',
         summary: 'Le jeton porte (patient, contraste) ; préparer produit (p, c)@+prep(c) et commencer (p, c)@+duree(c) : Ana sort à 8 h 15, Cléo à 8 h 30, Ben, prêt à 8 h 20, passe de 8 h 30 à 9 h 00.',
         fiche: R`
 ${pm.why(`<p>Tous les examens ne se ressemblent pas. Dupliquer les transitions par type d’examen alourdirait le modèle : la couleur choisit la durée.</p>`)}
@@ -158,7 +158,7 @@ ${pm.traps(['Ajouter une transition « attendre » : l’attente résulte du mod
 ${pm.recap(['Délai = durée minimale.', 'L’attente se déduit, elle ne se modélise pas.', 'Journaux horodatés → mesurer ; modèle temporisé → décider.'])}`,
       },
       {
-        id: 'pm6-sterilisation', title: 'À vous : la stérilisation chronométrée', slides: '7',
+        id: 'pm6-sterilisation', title: 'À vous : la stérilisation chronométrée', slides: '8',
         summary: 'Un autoclave, un cycle de 60 minutes, trois boîtes arrivées à 0, 10 et 20 : stériles à 60, puis 120 et 180 dans un ordre non fixé ; avec une boîte lourde de 90 minutes, le jeton porte sa durée et la dernière boîte est stérile à 210.',
         fiche: R`
 ${pm.enonce('Reprenez la stérilisation du problème 3 : un seul autoclave, un cycle de 60 minutes. Trois boîtes arrivent à 0, 10 et 20 minutes. (a) Modélisez et prédisez l’heure à laquelle chaque boîte est stérile. (b) La deuxième boîte est lourde : son cycle dure 90 minutes. Que change ce modèle ?')}

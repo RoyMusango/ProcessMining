@@ -39,7 +39,7 @@
     pitch: 'Quatre modèles à construire dans l’outil : le guichet du club de sport, le thé et le café d’Adam et Eve, les cinq philosophes, le radiateur et son thermostat. Chaque corrigé est jouable ici.',
     sections: [
       {
-        id: 'pmx3-31', title: 'Exercice 3.1 : la carte de membre du club de sport', slides: 'ex. 3.1',
+        id: 'pmx3-31', title: 'Exercice 3.1 : la carte de membre du club de sport', slides: 'ex. 3.1 · énoncé p. 1 · corrigé p. 1',
         summary: 'Le client et l’employé sont des jetons colorés (nom, âge) et (nom, expérience) ; debut_carte les réunit dans en_cours avec un délai de 5 ; avec deux employés, les cinq cartes sont délivrées en 15 unités.',
         fiche: R`
 ${pm.enonce('Pour avoir accès à la salle de sport, il faut une carte de membre qui contient le nom et l’âge. Cette carte est délivrée à un guichet d’accueil où sont présents deux employés, chacun possédant un nom et une expérience. Un employé ne peut s’occuper que d’une seule personne à la fois et met 5 unités de temps pour le faire. Cinq personnes se présentent au guichet. Représentez le processus.')}
@@ -54,7 +54,7 @@ ${pm.traps(['Un délai sur l’arc qui rend l’employé, sans place en_cours : 
 ${pm.recap(['Client et employé = jetons colorés de type product.', 'en_cours contient le couple (c,e) avec un délai de 5.', '5 clients, 2 employés : 15 unités.'])}`,
       },
       {
-        id: 'pmx3-32', title: 'Exercice 3.2 : le thé et le café d’Adam et Eve', slides: 'ex. 3.2',
+        id: 'pmx3-32', title: 'Exercice 3.2 : le thé et le café d’Adam et Eve', slides: 'ex. 3.2 · énoncé p. 1 · corrigé p. 1-2',
         summary: 'Le délai dépend à la fois de la boisson et de l’employé (fonction delay) ; sans garde la durée totale varie d’une simulation à l’autre ; une garde qui spécialise chacun (Eve le thé, Adam le café) donne toujours 400.',
         fiche: R`
 ${pm.enonce('Un magasin est tenu par deux personnes : Adam et Eve. Une commande de 100 tasses de café et de 100 tasses de thé arrive, sachant qu’un employé ne prépare qu’une seule tasse à la fois. (a) Représentez le processus. (b) Temps pour une tasse : Adam thé 6, café 4 ; Eve thé 2, café 12. Combien d’unités de temps pour les 200 tasses ? (c) Si Eve ne prépare que les tasses de thé et qu’Adam continue à préparer les deux types, quelle est la nouvelle valeur ? (d) Si Eve ne prépare que le thé et Adam que le café ?')}
@@ -75,7 +75,7 @@ ${pm.traps(['Une transition par couple (employé, boisson) : la fonction delay �
 ${pm.recap(['delay(comm, emp) : la durée dépend de deux valeurs.', 'Sans garde : durée aléatoire (corrigé 546–586) ; (c) 484–502.', '(d) toujours 400 : chacun ce qu’il fait le plus vite.'])}`,
       },
       {
-        id: 'pmx3-33', title: 'Exercice 3.3 : les cinq philosophes', slides: 'ex. 3.3',
+        id: 'pmx3-33', title: 'Exercice 3.3 : les cinq philosophes', slides: 'ex. 3.3 · énoncé p. 1 · corrigé p. 2',
         summary: 'Un philosophe mange avec les deux couverts couvert(i) = [i, i+1] ; la garde [couv=couvert(phi)] impose ses propres couverts : deux voisins ne mangent jamais ensemble, au plus deux mangent en même temps.',
         fiche: R`
 ${pm.enonce('Pendant un repas, cinq philosophes sont autour d’une table. Devant eux, il y a cinq assiettes, mais seulement cinq couverts. Pour manger, un philosophe a besoin de deux couverts. Un philosophe est soit en train de penser, soit en train de manger. Représentez le processus en utilisant la couleur et la fonction fun couvert(i) = [i, if i=5 then 1 else i+1]. Le philosophe 1 est entouré des couverts 1 et 2, le philosophe 2 des couverts 2 et 3, etc.')}
@@ -90,7 +90,7 @@ ${pm.traps(['Prendre les couverts un par un : chaque philosophe peut tenir un co
 ${pm.recap(['Couleur : un jeton par philosophe et par couvert.', 'Garde [couv=couvert(phi)] : chacun ses deux couverts, pris d’un coup.', 'Jamais deux voisins ; au plus deux à table.'])}`,
       },
       {
-        id: 'pmx3-34', title: 'Exercice 3.4 : le radiateur et la porte', slides: 'ex. 3.4',
+        id: 'pmx3-34', title: 'Exercice 3.4 : le radiateur et la porte', slides: 'ex. 3.4 · énoncé p. 2 · corrigé p. 3',
         summary: 'Deux jetons temporisés rythment le modèle : chauffage rend son jeton @+15 (+1 degré), porte @+60 (−3 degrés) ; la pièce gagne 1 degré par heure ; le thermostat ajoute on et off, et deux gardes [t<18] et [t>22].',
         fiche: R`
 ${pm.enonce('Dans une pièce, il y a un radiateur et une grande porte qui s’ouvre une fois par heure. Quand la porte s’ouvre, la pièce perd 3 degrés instantanément. Le radiateur chauffe la pièce de 1 degré en 15 minutes. La pièce se réchauffe donc de 1 degré par heure (4 − 3). (a) Représentez le processus. (b) Le radiateur est maintenant relié à un thermostat qui l’allume si la température est inférieure à 18 degrés et l’éteint si elle dépasse 22 degrés. Représentez le processus.')}
