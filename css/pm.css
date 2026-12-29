@@ -94,6 +94,13 @@ svg.pn { min-width: min(100%, 300px); }
 .pn-fields label { display: flex; flex-direction: column; gap: 2px; font-size: .74rem; color: var(--muted); }
 .pn-fields input { width: 74px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); font: inherit; font-size: 1rem; }
 .pn-yn { display: flex; gap: 8px; }
+.pn-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.pn-chip { font: inherit; font-size: .92em; padding: 6px 14px 6px 10px; border-radius: 8px; border: 1.5px solid var(--muted); background: var(--card, transparent); color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
+.pn-chip::before { content: ''; width: 13px; height: 13px; border: 1.5px solid currentColor; border-radius: 3px; flex: none; }
+.pn-chip[aria-pressed="true"] { border-color: var(--a2); background: color-mix(in srgb, var(--a2) 18%, transparent); font-weight: 600; }
+.pn-chip[aria-pressed="true"]::before { background: var(--a2); border-color: var(--a2); box-shadow: inset 0 0 0 2px var(--card, #fff); }
+.pn-chip.none { font-style: italic; }
+.pn-chip.none::before { border-radius: 50%; }
 .pn-q.shake { animation: pnShake .35s; }
 @keyframes pnShake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
 /* Graphe d'accessibilité */

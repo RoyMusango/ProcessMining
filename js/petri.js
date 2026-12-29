@@ -231,7 +231,7 @@
     if (!net) { el.innerHTML = `<p class="pn-msg warn">Réseau inconnu : ${esc(el.dataset.net)}</p>`; return; }
     let opts = optsIn || {}; if (!optsIn && el.dataset.opts) { try { opts = JSON.parse(el.dataset.opts); } catch (e) { opts = {}; } }
     const start = opts.m || PETRI.m0(net);
-    const st = { m: start.slice(), hist: [], ask: opts.ask || null, picked: new Set(), graph: !!opts.graph, res: null };
+    const st = { m: start.slice(), hist: [], ask: opts.ask || null, picked: new Set(), pickNone: false, graph: !!opts.graph, res: null };
     let reachCache = null; const reach = () => reachCache || (reachCache = PETRI.reach(net, { from: start }));
 
     // Question posée avant de jouer
@@ -239,7 +239,7 @@
     function buildQuestion() {
       const qm = st.m.slice(), en = PETRI.enabled(net, qm), t = opts.t || en[0]; // qm : la situation au moment de la question
       switch (st.ask) {
-        case 'enabled': return { text: 'Avant de jouer : <b>quels carrés sont jouables</b> dans cette situation ? Coche-les sur le plateau (ou aucun), puis vérifie.', kind: 'pick',
+        case 'enabled': return { text: 'Avant de jouer : <b>quels carrés sont jouables</b> dans cette situation ? Sélectionne-les ci-dessous ou en touchant les carrés du plateau (plusieurs réponses possibles, ou « Aucun »), puis vérifie.', kind: 'pick',
           check: () => same([...st.picked].sort(), en.slice().sort()), expl: () => en.length ? `Jouable${en.length > 1 ? 's' : ''} : <b>${en.map(esc).join(', ')}</b>. Un carré est jouable quand <b>chacun</b> de ses ronds d’entrée contient assez de pions.` : 'Aucun carré n’est jouable : au moins un rond d’entrée de chaque carré est vide.' };
         case 'after': return { text: `Avant de jouer : si l’on joue <b>${esc(t)}</b>, combien de pions y aura-t-il dans chaque rond ?`, kind: 'vec',
           check: v => same(v, PETRI.fire(net, qm, t)), expl: () => `Après <b>${esc(t)}</b> : ${PETRI.vec(PETRI.fire(net, qm, t))}. Chaque rond d’entrée perd ${net.pre[t].some(a => a[1] > 1) ? 'le poids de sa flèche' : 'un pion'}, chaque rond de sortie en gagne ${net.post[t].some(a => a[1] > 1) ? 'le poids de sa flèche' : 'un'} ; les autres ne bougent pas.`, demo: t };
@@ -266,7 +266,8 @@
       if (Q) {
         const fields = Q.kind === 'vec' ? `<div class="pn-fields">${net.P.map((p, i) => `<label><span>${esc(p)}</span><input type="number" min="0" inputmode="numeric" data-vi="${i}"></label>`).join('')}</div>`
           : Q.kind === 'two' ? `<div class="pn-fields"><label><span>situations</span><input type="number" min="0" inputmode="numeric" data-vi="0"></label><label><span>sans suite</span><input type="number" min="0" inputmode="numeric" data-vi="1"></label></div>`
-          : Q.kind === 'yn' ? '<div class="pn-yn"><button type="button" class="btn quiet small" data-yn="1">Oui</button><button type="button" class="btn quiet small" data-yn="0">Non</button></div>' : '';
+          : Q.kind === 'yn' ? '<div class="pn-yn"><button type="button" class="btn quiet small" data-yn="1">Oui</button><button type="button" class="btn quiet small" data-yn="0">Non</button></div>'
+          : Q.kind === 'pick' ? `<div class="pn-pick" role="group" aria-label="Carrés jouables">${net.T.map(t => `<button type="button" class="pn-chip" data-pt="${esc(t)}" aria-pressed="${st.picked.has(t)}">${esc(t)}</button>`).join('')}<button type="button" class="pn-chip none" data-pt="" aria-pressed="${st.pickNone}">Aucun</button></div>` : '';
         q = st.res ? `<div class="pn-q done ${st.res.ok ? 'ok' : 'ko'}"><b>${st.res.ok ? 'Bien vu.' : 'Pas tout à fait.'}</b> ${Q.expl()} <span class="pn-free">Le plateau est maintenant libre : joue pour vérifier.</span></div>`
           : `<div class="pn-q"><span class="pn-tag">Prédis d’abord</span><p>${Q.text}</p>${fields}${Q.kind !== 'yn' ? '<button type="button" class="btn small" data-act="check">Vérifier</button>' : ''}</div>`;
       }
@@ -287,19 +288,33 @@ ${st.graph ? `<div class="pn-reach">${reachHtml(net, reach(), st.m)}</div>` : ''
       paint();
       if (Q.demo) setTimeout(() => { if (el.isConnected && !st.hist.length) play(Q.demo); }, 650);
     }
+    // Sélection des carrés jouables : boutons sous la question et carrés du plateau restent synchronisés
+    const syncPick = () => {
+      el.querySelectorAll('.pn-t.pick').forEach(g => g.classList.toggle('picked', st.picked.has(g.dataset.t)));
+      el.querySelectorAll('[data-pt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pt ? st.picked.has(b.dataset.pt) : st.pickNone));
+    };
+    const togglePick = t => {
+      if (!t) { st.pickNone = !st.pickNone; st.picked.clear(); }
+      else { st.pickNone = false; st.picked.has(t) ? st.picked.delete(t) : st.picked.add(t); }
+      syncPick();
+    };
     const onT = g => {
       const t = g.dataset.t;
-      if (Q && !st.res) { if (Q.kind !== 'pick') return; st.picked.has(t) ? st.picked.delete(t) : st.picked.add(t); g.classList.toggle('picked'); return; }
+      if (Q && !st.res) { if (Q.kind === 'pick') togglePick(t); return; }
       play(t);
     };
     el.addEventListener('click', e => {
       const g = e.target.closest('.pn-t'); if (g && el.contains(g)) return onT(g);
+      const pt = e.target.closest('[data-pt]'); if (pt && Q && !st.res) return togglePick(pt.dataset.pt);
       const yn = e.target.closest('[data-yn]'); if (yn) return answer(yn.dataset.yn === '1');
       const row = e.target.closest('[data-m]'); if (row && st.graph) { st.m = row.dataset.m.split(',').map(Number); st.hist = []; return paint(); }
       const b = e.target.closest('[data-act]'); if (!b) return;
       const a = b.dataset.act;
       if (a === 'check') {
-        if (Q.kind === 'pick') return answer();
+        if (Q.kind === 'pick') {
+          if (!st.picked.size && !st.pickNone) { const f = el.querySelector('.pn-q'); f.classList.add('shake'); setTimeout(() => f.classList.remove('shake'), 400); return; }
+          return answer();
+        }
         const v = [...el.querySelectorAll('[data-vi]')].map(i => i.value.trim());
         if (v.some(x => x === '')) { const f = el.querySelector('.pn-q'); f.classList.add('shake'); setTimeout(() => f.classList.remove('shake'), 400); return; }
         return answer(v.map(Number));
