@@ -21,7 +21,7 @@ ${pm.why(`<p>L’outil joue nos modèles à notre place, mais son fichier ne con
 <li>$m$ : la <b>situation actuelle</b> (où sont les pions).</li></ul>
 <b>Superflu</b> : la position des éléments, les couleurs, la forme des flèches, des noms parlants.</div>
 <p>$F\subseteq (P\times T)\cup(T\times P)$ dit une chose simple : une flèche va <b>d’une place vers une transition</b> ou <b>d’une transition vers une place</b>, jamais d’un rond à un rond ni d’un carré à un carré.</p>
-${pm.ex(`<p>Le centre de vaccination corrigé, écrit pour l’outil :</p>
+${pm.ex(R`<p>Le centre de vaccination corrigé, écrit pour l’outil :</p>
 <p>$P=\{\text{attente},\text{box\_libre},\text{dans\_box},\text{vacciné},\text{sorti}\}$, $T=\{\text{entrer},\text{vacciner},\text{sortir}\}$,</p>
 <p>$F=\{(\text{attente},\text{entrer}),(\text{box\_libre},\text{entrer}),(\text{entrer},\text{dans\_box}),(\text{dans\_box},\text{vacciner}),(\text{vacciner},\text{vacciné}),(\text{vacciné},\text{sortir}),(\text{sortir},\text{sorti}),(\text{sortir},\text{box\_libre})\}$</p>
 <p>Le dessin ci-dessous est entièrement reconstruit à partir de ces trois ensembles et de $m$.</p>`)}
@@ -39,7 +39,7 @@ ${pm.why(`<p>L’outil a besoin de deux fonctions valables pour n’importe quel
 <div class="def"><b>Marquage</b> : une fonction $m : P\to\mathbb N$ qui associe à chaque place son nombre de pions. $m(p)$ se lit « le nombre de pions dans $p$ ».<br>
 En pratique on l’écrit comme un <b>vecteur</b>, une case par place, dans l’ordre de $P$.</div>
 ${u.petri('reveil', { sec: 'pm2-marquage', pion: 'dans <code>opéré</code>, <code>en_réveil</code>, <code>en_chambre</code> : un patient ; dans <code>lits_libres</code> : un lit libre.', axes: [['$m(\\text{opéré})=4$', 'la première case du vecteur. Un ensemble $\\{\\text{opéré},\\text{lits\\_libres}\\}$ perdrait le 4 et le 3.']] })}
-${pm.ex(`<p>Deux écritures se rencontrent dans le cours et dans les exercices :</p>
+${pm.ex(R`<p>Deux écritures se rencontrent dans le cours et dans les exercices :</p>
 <ul><li><b>vecteur</b> : $m=[4,3,0,0]$ pour $P=(\text{opéré},\text{lits\_libres},\text{en\_réveil},\text{en\_chambre})$ ;</li>
 <li><b>liste des pions</b> : $m_0=[p_1,p_4,p_7]$ (exercice 1.1) veut dire « un pion dans $p_1$, un dans $p_4$, un dans $p_7$ ». Avec deux pions dans $p_4$ on écrit $[p_4,p_4]$ : la place est répétée.</li></ul>
 <p>Le message du problème 2, $m=[p_1,p_2,p_3]$, se réécrit donc $[1,1,1]$.</p>`)}

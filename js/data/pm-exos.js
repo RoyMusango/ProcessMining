@@ -19,7 +19,7 @@
         summary: 'On place les ronds et les carrés, puis on trace une flèche par couple de F : le réseau se révèle être deux cycles qui partagent la place p4.',
         fiche: R`
 ${pm.enonce(R`Dessinez le réseau de Petri défini par $P=\{p_1,\dots,p_7\}$, $T=\{t_1,\dots,t_6\}$,<br>$F=\{(p_1,t_1),(p_2,t_2),(p_3,t_3),(p_4,t_1),(p_4,t_4),(p_5,t_5),(p_6,t_6),(p_7,t_4),(t_1,p_2),(t_2,p_3),(t_3,p_1),(t_3,p_4),(t_4,p_5),(t_5,p_6),(t_6,p_4),(t_6,p_7)\}$<br>et $m_0=[p_1,p_4,p_7]$.`)}
-${pm.todo(`<p>Méthode : (1) écris pour chaque transition son preset et son postset ; (2) suis les chaînes $p\to t\to p$ pour trouver les cycles ; (3) dessine les cycles, puis les flèches restantes. ${atelier}</p>`)}
+${pm.todo(R`<p>Méthode : (1) écris pour chaque transition son preset et son postset ; (2) suis les chaînes $p\to t\to p$ pour trouver les cycles ; (3) dessine les cycles, puis les flèches restantes. ${atelier}</p>`)}
 ${pm.sol('Presets et postsets', pm.table(['', '$\\bullet t$', '$t\\bullet$'], [['$t_1$', '$\\{p_1,p_4\\}$', '$\\{p_2\\}$'], ['$t_2$', '$\\{p_2\\}$', '$\\{p_3\\}$'], ['$t_3$', '$\\{p_3\\}$', '$\\{p_1,p_4\\}$'], ['$t_4$', '$\\{p_4,p_7\\}$', '$\\{p_5\\}$'], ['$t_5$', '$\\{p_5\\}$', '$\\{p_6\\}$'], ['$t_6$', '$\\{p_6\\}$', '$\\{p_4,p_7\\}$']]))}
 ${pm.sol('Le dessin, à jouer', R`
 ${u.petri('ex11', { sec: 'pmx1-11', pion: 'un jeton abstrait. $m_0=[p_1,p_4,p_7]$ : un pion dans chacune de ces trois places.' })}
