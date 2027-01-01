@@ -2,7 +2,7 @@
 // Stratégie : on sert la copie en cache tout de suite et on la met à jour en arrière-plan.
 // Le nom du cache inclut le chemin de l'app pour ne pas se mélanger avec les apps de langues (même adresse).
 // Les images des slides (slides/*) ne sont pas préchargées : chacune entre dans le cache à sa première ouverture.
-const VERSION = 'v20261231-1';
+const VERSION = 'v20270101-1';
 const CACHE = 'applangues' + self.location.pathname.replace(/sw\.js$/, '') + VERSION;
 const SHELL = [
   './', './index.html', './css/style.css', './css/theme.css', './css/vivid.css', './css/nova.css', './css/pm.css', './css/slides.css', './manifest.webmanifest', './js/boot.js',

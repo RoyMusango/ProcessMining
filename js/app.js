@@ -276,9 +276,12 @@
   const addUserCard = (key, sec, q, a) => setT('uc:' + key, { score: 1, sec, q, a });
   const dropUserCard = key => setT('uc:' + key, { score: 0, q: '', a: '' });
   const secCards = sec => cardList().filter(c => c.sec === sec);
+  // Carte retenue : dernière réponse juste (elle n'est pas à revoir aujourd'hui), ou déjà consolidée (boîte 2 ou plus).
+  // Une seule séance suffit donc à franchir « Retenir » ; les révisions espacées continuent ensuite, et un oubli la fait retomber.
+  const cardKept = c => { const k = Store.card(c.id); return !!k && (k.box >= 2 || (k.box >= 1 && k.due > Store.today())); };
   function cardsLevel(sec) {
     const cs = secCards(sec); if (!cs.length) return 1;
-    return cs.reduce((s, c) => { const k = Store.card(c.id); return s + Math.min(k ? k.box : 0, 3) / 3; }, 0) / cs.length;
+    return cs.filter(cardKept).length / cs.length;
   }
   function exLevel(sec) { const t = T(sec); return t && t.n ? { n: t.n, score: t.score } : { n: 0, score: 0 }; }
   const oralLevel = sec => { const t = T('oral:' + sec); return t && t.n ? t.score : 0; };
@@ -287,7 +290,7 @@
     const read = isRead(sec), cl = cardsLevel(sec), ex = exLevel(sec), or = oralLevel(sec);
     return [
       { k: 'read', label: 'Comprendre', p: read ? 1 : 0, done: read, info: read ? 'Fiche lue' : 'À lire' },
-      { k: 'cards', label: 'Retenir', p: read ? cl : 0, done: read && cl >= 0.66, info: `${secCards(sec).filter(c => (Store.card(c.id) || {}).box >= 2).length} / ${secCards(sec).length} cartes solides` },
+      { k: 'cards', label: 'Retenir', p: read ? cl : 0, done: read && cl >= 0.66, info: `${secCards(sec).filter(cardKept).length} / ${secCards(sec).length} cartes retenues` },
       { k: 'ex', label: 'Appliquer', p: ex.n ? Math.min(1, ex.n / 4) * ex.score : 0, done: ex.n >= 4 && ex.score >= 0.7, info: ex.n ? `${pct(ex.score)} % sur ${ex.n} réponses` : 'Pas encore d’exercice' },
       { k: 'oral', label: 'Approfondir', p: or, done: or >= 0.7, info: or ? `Explication notée ${pct(or)} %` : 'L’expliquer sans notes' },
     ];
