@@ -16,7 +16,7 @@ window.LANG = {
   defaults: { dailyMinutes: 20, level: 'Examen', newPerDay: 10, notionsPerDay: 1, vocabThemes: ['pm1'], ttsRate: 1, autoSpeak: false },
   levels: ['Intuition', 'Examen', 'Recherche'],
 
-  nav: { today: 'Aujourd’hui', cards: 'Cartes', quiz: 'Exercices', course: 'Fiches', tutor: 'Tuteur', project: 'Atelier', progress: 'Progrès', settings: 'Réglages' },
+  nav: { today: 'Aujourd’hui', cards: 'Cartes', quiz: 'Exercices', course: 'Fiches', express: 'Révision express', tutor: 'Tuteur', project: 'Atelier', progress: 'Progrès', settings: 'Réglages' },
 
   voice: {
     accept: /^fr([-_]|$)/i, defaultVariant: 'fr-BE',

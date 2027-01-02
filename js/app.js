@@ -65,6 +65,7 @@
     progress: '<path d="M5 20v-8M12 20V4M19 20v-5"/>',
     more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   };
+  ICONS.express = '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>';
   ICONS.tutor = ICONS.chat; ICONS.settings = ICONS.gear;
   // Version riche (ordinateur) ou légère (téléphone, tablette, animations réduites) : classe posée par index.html
   const FX = () => document.documentElement.classList.contains('fx');
@@ -186,7 +187,7 @@
   // ---------- En-tête : marque, navigation, thème ----------
   document.title = L.title;
   $('.brand').innerHTML = `<span class="brand-mark"></span>${esc(L.appName)}`;
-  const NAV = ['today', 'cards', 'quiz', 'course', 'tutor', 'project', 'progress'];
+  const NAV = ['today', 'cards', 'quiz', 'course', 'express', 'tutor', 'project', 'progress'];
   // Téléphone : quatre onglets en bas (les gestes de tous les jours) et un volet « Plus » ; ordinateur : colonne latérale
   const TABS = ['today', 'cards', 'quiz', 'course'];
   const MORE = [...NAV.filter(k => !TABS.includes(k)), 'settings'];
@@ -865,6 +866,37 @@
   // FICHES : chapitres, notions, et la page d'une notion
   // =====================================================================
   const courseTabs = active => `<div class="tabs"><a class="${active === 'ch' ? 'active' : ''}" href="#course">Chapitres</a><a class="${active === 'gl' ? 'active' : ''}" href="#glossary">Glossaire des notations</a></div>`;
+  // =====================================================================
+  // RÉVISION EXPRESS : leçons animées (js/express.js, contenu js/data/lessons.js)
+  // La veille de l'examen : un chapitre en trois minutes, lu à voix haute, réseaux animés par le simulateur.
+  // =====================================================================
+  const lessonChs = () => spaceChs().filter(ch => C.lessons && C.lessons[ch.id]);
+  const lessonSeenAt = ch => { const t = T('lx:' + ch); return t && t.last; };
+  routes.express = (ch, mode) => {
+    area = 'course';
+    const chs = lessonChs();
+    if (!ch || !C.lessons[ch]) {
+      const total = chs.reduce((s, c) => s + EXPRESS.minutes(C.lessons[c.id]), 0);
+      view.innerHTML = head('Révisions rapides', esc(N.express), 'Une leçon animée par chapitre, lue à voix haute : les notions s’affichent une à une, les réseaux se jouent sous tes yeux, et quelques questions t’attendent en route. Idéal la veille de l’examen, à la place de tout relire.')
+        + (chs.length ? `<div class="xp-intro"><a class="btn" href="#express/${chs[0].id}/tout">${icon('express')} Tout enchaîner · environ ${total} min</a><span class="muted small">Espace : pause · flèches : scène précédente ou suivante · 1 à 4 : répondre</span></div>
+        <div class="xp-list">${chs.map(c => { const l = C.lessons[c.id], seen = lessonSeenAt(c.id), t = T('lx:' + c.id);
+          return `<a class="topic xp-card" href="#express/${c.id}"><div><span class="tag lesson ${seen ? 'seen' : ''}">${seen ? `Vue le ${new Date(seen).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })}${t && t.n ? ` · ${t.ok} / ${t.n}` : ''}` : 'Leçon animée'} · ${EXPRESS.minutes(l)} min</span></div><span class="eyebrow">${esc(c.short)}</span><h3>${esc(c.title)}</h3><p class="muted small">${l.scenes.length} scènes · ${l.scenes.filter(s => s.t === 'quiz').length} questions</p></a>`; }).join('')}</div>`
+          : '<div class="notice">Les leçons animées couvrent les chapitres de l’espace Révisions.</div>');
+      return;
+    }
+    const l = C.lessons[ch], i = chs.findIndex(c => c.id === ch), nxt = chs[i + 1], chain = mode === 'tout';
+    view.innerHTML = backLink('#express', N.express) + `<div id="xpBox"></div>`;
+    const ends = (nxt ? `<a class="btn" href="#express/${nxt.id}${chain ? '/tout' : ''}">Leçon suivante : ${esc(nxt.short)} ${icon('arrow')}</a>` : `<a class="btn" href="#express">Toutes les leçons</a>`)
+      + `<a class="btn quiet" href="#course">Les fiches</a>`;
+    EXPRESS.Player($('#xpBox'), l, {
+      icon, endButtons: ends,
+      onDone: r => {
+        setT('lx:' + ch, { score: 1, ok: r.ok, n: r.n });
+        if (chain && nxt) setTimeout(() => { if (location.hash === `#express/${ch}/tout`) location.hash = `#express/${nxt.id}/tout`; }, 4000);
+      },
+    });
+  };
+
   routes.glossary = () => {
     area = 'conv';
     view.innerHTML = head('Cours', 'Glossaire des notations', 'Chaque symbole du cours, comment le lire et ce qu’il désigne. Un même symbole peut changer de sens d’un chapitre à l’autre : le glossaire est donc rangé par chapitre, et chaque entrée renvoie à la notion où le symbole apparaît pour la première fois.')
