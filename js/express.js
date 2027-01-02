@@ -40,7 +40,8 @@
   const setVoice = on => { try { localStorage.setItem(VOICE_KEY, on ? '1' : '0'); } catch (e) { } };
 
   // Questions : reprises telles quelles des QCM du cours (déjà contrôlés), désignées par notion et rang
-  const quizOf = s => s.q ? s : (global.COURSE.quiz.filter(q => q.sec === s.sec)[s.k || 0] || null);
+  // … ou calculées à la volée par une fonction enregistrée (EXPRESS.QUIZ[nom]) : réponses issues d'un vrai calcul
+  const quizOf = s => s.make ? (API.QUIZ[s.make] ? API.QUIZ[s.make]() : null) : s.q ? s : (global.COURSE.quiz.filter(q => q.sec === s.sec)[s.k || 0] || null);
   // Liaison d'un réseau coloré : la transition et les valeurs demandées (les autres variables sont libres)
   const sameV = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   function bindingFor(net, S, st) {
@@ -219,7 +220,7 @@
       clearTimeout(timer); if (global.Speech) Speech.stopSpeaking();
       const t = ++token;
       idx = Math.max(0, Math.min(scenes.length - 1, i));
-      const s = scenes[idx], r = R[s.t](s);
+      const s = scenes[idx], r = (R[s.t] || API.SCENES[s.t])(s, { stage, wait, math, show, esc, icon, say });
       stage.innerHTML = `<div class="xp-sc xp-sc-${s.t}">${r.html}</div>`; math(stage);
       if (r.init) r.init();
       cap.textContent = ''; paintSegs();
@@ -279,12 +280,13 @@
     for (const s of lesson.scenes) {
       if (s.t === 'quiz') { quiz++; continue; }
       const txt = [s.say, s.say2, ...(s.items || []).map(i => i[1] || plain(i[0])), ...(s.steps || []).map(x => x.say), ...((s.a && s.a.items) || []).map(i => i[1] || ''), ...((s.b && s.b.items) || []).map(i => i[1] || '')].filter(Boolean).join(' ');
-      chars += txt.length + 60;
+      chars += txt.length + 60 + (s.est || 0) * 14; // est : secondes d'animation sans voix (plateau des reines…)
     }
     return Math.max(1, Math.round((chars / 14 + quiz * 20) / 60));
   }
 
-  const API = { Sfx, Player, minutes, plain, cpnRun, petriRun, quizOf };
+  // Types de scènes et questions ajoutés par d'autres fichiers (js/tp-scenes.js pour les TP)
+  const API = { Sfx, Player, minutes, plain, cpnRun, petriRun, quizOf, SCENES: {}, QUIZ: {} };
   global.EXPRESS = API;
   if (typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

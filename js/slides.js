@@ -18,9 +18,13 @@
     e1: ['Énoncé séance 1', 2], e2: ['Énoncé séance 2', 2], e3: ['Énoncé séance 3', 2],
     s1: ['Corrigé séance 1', 3], s2: ['Corrigé séance 2', 3], s3: ['Corrigé séance 3', 3],
     guide: ['Guide de routage', 3],
+    // Travaux pratiques du Pr Philippe Fortemps (rubrique « TP en vidéo ») ; slides SNA : deux slides par page du PDF
+    sna: ['TP1 SNA · slides (Pr Fortemps)', 45], snac: ['TP1 SNA · aide-mémoire', 3], snal: ['TP1 SNA · énoncé du labo', 2],
+    csp: ['TP2 CSP · slides (Pr Fortemps)', 81, [1, 2, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 38, 39, 40, 41, 42, 43, 44, 46, 47, 48, 50, 51, 52, 53, 54, 56, 57, 58, 59, 61, 62, 63, 64, 66, 67, 68, 70, 71, 72, 74, 75, 76, 78, 79, 80, 81, 82, 83, 85, 86, 87, 89, 90, 91, 92, 94, 95, 96, 97], 97],
+    cspc: ['TP2 CSP · aide-mémoire', 5], cspt: ['TP2 · énoncé du TP MiniZinc', 18],
   };
   const CHAPTERS = { pm1: 1, pm2: 2, pm3: 3, pm4: 4, pm5: 5, pm6: 6, pmx1: 'x1', pmx2: 'x2', pmx3: 'x3', pmr: 'r' };
-  const isPage = d => !/^[pt]\d$/.test(d);               // énoncés, corrigés, guide : pages A4 (portrait)
+  const isPage = d => !/^([pt]\d|csp)$/.test(d);        // énoncés, corrigés, guide, pages des TP : A4 (portrait)
   const pageOf = (d, n) => { const D = DECKS[d]; if (!D) return null; if (D[2]) { const i = D[2].indexOf(n); return i < 0 ? null : i + 1; } return n >= 1 && n <= D[1] ? n : null; };
   const numAt = (d, page) => (DECKS[d][2] ? DECKS[d][2][page - 1] : page);
   const ok = (d, n) => pageOf(d, n) != null;
@@ -205,7 +209,7 @@
     paint(view);
   });
 
-  global.SLIDES = { DECKS, CHAPTERS, init(course) { C = course; }, scan, spec, link, secButton, src, pageOf };
+  global.SLIDES = { DECKS, CHAPTERS, init(course) { C = course; }, scan, spec, link, secButton, src, pageOf, label, isPage };
   if (global.COURSE) C = global.COURSE;
   if (typeof module !== 'undefined' && module.exports) module.exports = global.SLIDES;
 })(typeof window !== 'undefined' ? window : globalThis);

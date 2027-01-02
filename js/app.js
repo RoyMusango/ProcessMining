@@ -66,6 +66,7 @@
     more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
   };
   ICONS.express = '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>';
+  ICONS.tpv = '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m10 9 5 3-5 3z"/>';
   ICONS.tutor = ICONS.chat; ICONS.settings = ICONS.gear;
   // Version riche (ordinateur) ou légère (téléphone, tablette, animations réduites) : classe posée par index.html
   const FX = () => document.documentElement.classList.contains('fx');
@@ -187,7 +188,7 @@
   // ---------- En-tête : marque, navigation, thème ----------
   document.title = L.title;
   $('.brand').innerHTML = `<span class="brand-mark"></span>${esc(L.appName)}`;
-  const NAV = ['today', 'cards', 'quiz', 'course', 'express', 'tutor', 'project', 'progress'];
+  const NAV = ['today', 'cards', 'quiz', 'course', 'express', 'tpv', 'tutor', 'project', 'progress'];
   // Téléphone : quatre onglets en bas (les gestes de tous les jours) et un volet « Plus » ; ordinateur : colonne latérale
   const TABS = ['today', 'cards', 'quiz', 'course'];
   const MORE = [...NAV.filter(k => !TABS.includes(k)), 'settings'];
@@ -880,7 +881,7 @@
       view.innerHTML = head('Révisions rapides', esc(N.express), 'Une leçon animée par chapitre, lue à voix haute : les notions s’affichent une à une, les réseaux se jouent sous tes yeux, et quelques questions t’attendent en route. Idéal la veille de l’examen, à la place de tout relire.')
         + (chs.length ? `<div class="xp-intro"><a class="btn" href="#express/${chs[0].id}/tout">${icon('express')} Tout enchaîner · environ ${total} min</a><span class="muted small">Espace : pause · flèches : scène précédente ou suivante · 1 à 4 : répondre</span></div>
         <div class="xp-list">${chs.map(c => { const l = C.lessons[c.id], seen = lessonSeenAt(c.id), t = T('lx:' + c.id);
-          return `<a class="topic xp-card" href="#express/${c.id}"><div><span class="tag lesson ${seen ? 'seen' : ''}">${seen ? `Vue le ${new Date(seen).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })}${t && t.n ? ` · ${t.ok} / ${t.n}` : ''}` : 'Leçon animée'} · ${EXPRESS.minutes(l)} min</span></div><span class="eyebrow">${esc(c.short)}</span><h3>${esc(c.title)}</h3><p class="muted small">${l.scenes.length} scènes · ${l.scenes.filter(s => s.t === 'quiz').length} questions</p></a>`; }).join('')}</div>`
+          return `<a class="topic xp-card" href="#express/${c.id}"><div><span class="tag lesson ${seen ? 'seen' : ''}">${seen ? `Vue le ${new Date(seen).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })}${t && t.n ? ` · ${t.ok} / ${t.n}` : ''}` : 'Leçon animée'} · ${EXPRESS.minutes(l)} min</span></div><span class="eyebrow">${esc(c.short)}</span><h3>${esc(c.title)}</h3><p class="muted small">${l.scenes.length} scènes · ${((k) => `${k} question${k > 1 ? 's' : ''}`)(l.scenes.filter(s => s.t === 'quiz').length)}</p></a>`; }).join('')}</div>`
           : '<div class="notice">Les leçons animées couvrent les chapitres de l’espace Révisions.</div>');
       return;
     }
@@ -893,6 +894,33 @@
       onDone: r => {
         setT('lx:' + ch, { score: 1, ok: r.ok, n: r.n });
         if (chain && nxt) setTimeout(() => { if (location.hash === `#express/${ch}/tout`) location.hash = `#express/${nxt.id}/tout`; }, 4000);
+      },
+    });
+  };
+
+  // =====================================================================
+  // TP EN VIDÉO : leçons animées sur les TP du Pr Philippe Fortemps (js/data/tp-lessons.js, scènes js/tp-scenes.js)
+  // =====================================================================
+  routes.tpv = (id, mode) => {
+    area = 'course';
+    const L = C.tpLessons || {}, TPS = C.tpList || [];
+    if (!id || !L[id]) {
+      view.innerHTML = head('Travaux pratiques', esc(N.tpv), 'Les notions des TP du Pr Philippe Fortemps en leçons animées : voix, sous-titres, réseaux et échiquiers qui se jouent sous tes yeux, questions en route, et les slides du TP à l’écran. Chaque valeur affichée est calculée, et confrontée aux slides et à l’énoncé.')
+        + TPS.map(tp => { const total = tp.lessons.reduce((s, k) => s + EXPRESS.minutes(L[k]), 0);
+          return `<section class="section"><div class="section-head"><h2>${esc(tp.title)}</h2><span class="muted small">${esc(tp.prof)} · ${tp.lessons.length} leçons · environ ${total} min</span></div>
+          <div class="xp-intro"><a class="btn" href="#tpv/${tp.lessons[0]}/tout">${icon('tpv')} Tout enchaîner</a></div>
+          <div class="xp-list">${tp.lessons.map((k, i) => { const l = L[k], t = T('tv:' + k);
+            return `<a class="topic xp-card" href="#tpv/${k}"><div><span class="tag lesson ${t ? 'seen' : ''}">${t ? `Vue le ${new Date(t.last).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })}${t.n ? ` · ${t.ok} / ${t.n}` : ''}` : 'Leçon animée'} · ${EXPRESS.minutes(l)} min</span></div><span class="eyebrow">TP${tp.id} · leçon ${i + 1}</span><h3>${esc(l.title)}</h3><p class="muted small">${l.scenes.length} scènes · ${((k) => `${k} question${k > 1 ? 's' : ''}`)(l.scenes.filter(s => s.t === 'quiz').length)}</p></a>`; }).join('')}</div></section>`; }).join('');
+      return;
+    }
+    const l = L[id], tp = TPS.find(x => x.lessons.includes(id)), i = tp.lessons.indexOf(id), nxt = tp.lessons[i + 1], chain = mode === 'tout';
+    view.innerHTML = backLink('#tpv', N.tpv) + `<div id="xpBox"></div>`;
+    const ends = (nxt ? `<a class="btn" href="#tpv/${nxt}${chain ? '/tout' : ''}">Leçon suivante : ${esc(L[nxt].title)} ${icon('arrow')}</a>` : `<a class="btn" href="#tpv">Toutes les leçons des TP</a>`);
+    EXPRESS.Player($('#xpBox'), l, {
+      icon, endButtons: ends,
+      onDone: r => {
+        setT('tv:' + id, { score: 1, ok: r.ok, n: r.n });
+        if (chain && nxt) setTimeout(() => { if (location.hash === `#tpv/${id}/tout`) location.hash = `#tpv/${nxt}/tout`; }, 4000);
       },
     });
   };

@@ -10,6 +10,7 @@
 .xp-voice { font: inherit; font-size: .8rem; border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 99px; padding: 4px 10px; cursor: pointer; }
 .xp-voice[aria-pressed="true"] { color: var(--ink); border-color: var(--a1, var(--ink)); }
 .xp-stage { min-height: 360px; padding: 14px 22px 8px; display: flex; align-items: center; }
+.xp-scene { flex: 1; min-width: 0; }
 .xp-sc { width: 100%; min-width: 0; animation: xpIn .45s var(--ease, ease) both; }
 @keyframes xpIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .xp-sc h3 { margin: 0 0 14px; font-size: 1.15rem; }
@@ -86,3 +87,39 @@
   .xp-cap { padding: 6px 14px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .xp-sc, [data-step], .xp-cap.in { animation: none; transition: none; } }
+
+/* ---- TP en vidéo (js/tp-scenes.js) : graphes, tableaux, échiquier, domaines, code ---- */
+svg.tg { width: 100%; height: auto; }
+.tg-e { stroke: var(--muted); stroke-width: 2; fill: none; transition: stroke .3s, opacity .3s; }
+.tg-e.hl { stroke: var(--a2, #c2570c); stroke-width: 4 !important; }
+.tg-ah { fill: var(--muted); }
+.tg-w { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+.tg-n circle { fill: var(--pn-place, #e3f3f5); stroke: var(--a1, #0e7c86); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.tg-n text { font-size: 13px; font-weight: 600; text-anchor: middle; fill: var(--ink); }
+.tg-n text.on { fill: #fff; }
+.tg-n .tg-v { font-size: 11.5px; font-weight: 700; fill: var(--a2, #c2570c); }
+.tg-n.hl circle { fill: var(--a2, #c2570c); stroke: var(--a2, #c2570c); }
+.tg-n.hl text:not(.tg-v) { fill: #fff; }
+.tg-n.dim { opacity: .35; }
+.tg-scroll { overflow-x: auto; }
+.xp-table table { border-collapse: collapse; margin: 0 auto; font-size: .92rem; }
+.xp-table th, .xp-table td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+.xp-table th { font-weight: 600; color: var(--muted); font-size: .8rem; }
+.xp-table tr.hl td { background: color-mix(in srgb, var(--a2, #c2570c) 14%, transparent); }
+.tg-board, .tg-domt { width: auto !important; }
+.tg-board { border-collapse: collapse; margin: 6px auto; }
+.tg-board td { width: 52px; height: 52px; text-align: center; font-size: 30px; border: 1px solid var(--line); background: var(--card, #fff); transition: background .25s; }
+.tg-board td.dk { background: color-mix(in srgb, var(--ink) 7%, var(--card, #fff)); }
+.tg-board td.try.ok { background: color-mix(in srgb, var(--good, #1f7a4d) 30%, transparent); }
+.tg-board td.try.ko { background: color-mix(in srgb, var(--bad, #b42318) 30%, transparent); }
+.tg-board td.out { color: var(--muted); font-size: 20px; }
+.tg-board tfoot td { height: auto; border: 0; background: none; font-size: .8rem; color: var(--muted); }
+.tg-domt { border-collapse: collapse; margin: 8px auto; }
+.tg-domt th { padding: 6px 12px; font-size: 1rem; }
+.tg-domt td { width: 46px; height: 42px; text-align: center; border: 1px solid var(--line); font-weight: 600; transition: all .3s; }
+.tg-domt td.gone { color: var(--muted); text-decoration: line-through; opacity: .45; }
+.tg-domt td.just { background: color-mix(in srgb, var(--bad, #b42318) 22%, transparent); opacity: 1; }
+.tg-code { background: var(--surface-2, rgba(0,0,0,.04)); border-radius: 12px; padding: 14px 0; font-size: .88rem; overflow-x: auto; margin: 0; }
+.tg-code .ln { display: block; padding: 1px 16px; white-space: pre; transition: background .3s, opacity .3s; }
+.tg-code .ln.hl { background: color-mix(in srgb, var(--a2, #c2570c) 18%, transparent); }
+@media (max-width: 600px) { .tg-board td { width: 40px; height: 40px; font-size: 24px; } .xp-table th, .xp-table td { padding: 5px 6px; } }
